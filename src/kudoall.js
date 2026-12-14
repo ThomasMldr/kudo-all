@@ -69,8 +69,8 @@ export function createButton() {
     zIndex: '9999',
   });
   wrapper.innerHTML = `
-    <button type="button" class="btn btn-primary btn-sm" style="border-radius:24px;padding:10px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,0.25);cursor:pointer;">
-      <div class="app-icon icon-kudo icon-white"></div>
+    <button type="button" style="background:#fc5200;color:#fff;border:none;font:inherit;font-size:14px;font-weight:600;line-height:1;border-radius:24px;padding:10px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,0.25);cursor:pointer;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10z"/><path d="M7 10l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.3a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H7"/></svg>
       <span class="ka-progress">Kudo All</span>
     </button>
   `.trim();
