@@ -51,6 +51,35 @@ describe('getLoggedInAthleteId', () => {
     document.body.innerHTML = `<a data-testid="avatar-wrapper" href="https://www.strava.com/athletes/abc"></a>`;
     expect(getLoggedInAthleteId()).toBeNull();
   });
+
+  it('returns the athlete id from the training link', () => {
+    document.body.innerHTML = `<a href="https://www.strava.com/athletes/42/training/log">Training Log</a>`;
+    expect(getLoggedInAthleteId()).toBe(42);
+  });
+
+  it('prefers the training link over an avatar of another athlete', () => {
+    document.body.innerHTML = `
+      <a data-testid="avatar-wrapper" href="https://www.strava.com/athletes/999"></a>
+      <a href="https://www.strava.com/athletes/42/training/log">Training Log</a>
+    `;
+    expect(getLoggedInAthleteId()).toBe(42);
+  });
+
+  it('returns the athlete id from an inline script property', () => {
+    document.body.innerHTML = `<script>Strava.init({ athlete_id: '77', other: 1 });</script>`;
+    expect(getLoggedInAthleteId()).toBe(77);
+  });
+
+  it('returns the athlete id from an inline script variable', () => {
+    document.body.innerHTML += `<script>var athleteId = 88;</script>`;
+    expect(getLoggedInAthleteId()).toBe(88);
+  });
+
+  it('prefers an inline script over an avatar of another athlete', () => {
+    document.body.innerHTML = `<a data-testid="avatar-wrapper" href="https://www.strava.com/athletes/999"></a>`;
+    document.body.innerHTML += `<script>var athleteId = 88;</script>`;
+    expect(getLoggedInAthleteId()).toBe(88);
+  });
 });
 
 

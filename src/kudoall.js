@@ -9,13 +9,31 @@ const SELECTORS = {
   KUDOS_BUTTON: "[data-testid='kudos_button']",
   UNFILLED_KUDOS: "svg[data-testid='unfilled_kudos']",
   AVATAR: "a[data-testid='avatar-wrapper']",
+  TRAINING_LINK: 'a[href*="/athletes/"][href*="/training"]',
 };
 
+const ATHLETE_ID_SCRIPT_PATTERN = /\bathlete_id\s*:\s*['"]?(\d+)|\bvar athleteId\s*=\s*(\d+)/;
+
 export function getLoggedInAthleteId() {
+  // The nav's training link always points at the logged-in athlete, on React and legacy pages alike.
+  const trainingLink = document.querySelector(SELECTORS.TRAINING_LINK);
+  const trainingMatch = trainingLink?.href.match(/\/athletes\/(\d+)/);
+  if (trainingMatch) return Number.parseInt(trainingMatch[1], 10);
+
+  // Legacy pages (e.g. club recent activity) expose the id in an inline script.
+  for (const script of document.querySelectorAll('script:not([src])')) {
+    const match = script.textContent.match(ATHLETE_ID_SCRIPT_PATTERN);
+    if (match) return Number.parseInt(match[1] || match[2], 10);
+  }
+
+  // Last resort: on some pages the first avatar belongs to another athlete.
   const avatar = document.querySelector(SELECTORS.AVATAR);
-  if (!avatar?.href) return null;
-  const id = Number.parseInt(avatar.href.split('/').pop(), 10);
-  return Number.isNaN(id) ? null : id;
+  if (avatar?.href) {
+    const id = Number.parseInt(avatar.href.split('/').pop(), 10);
+    if (!Number.isNaN(id)) return id;
+  }
+
+  return null;
 }
 
 function animateCount(el, total) {
