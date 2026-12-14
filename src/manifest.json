@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Strava Kudo All",
-  "version": "2.22",
+  "version": "2.23",
   "description": "Kudo All Strava automating the process of giving kudos to your fellow athletes.",
   "icons": {
     "48": "icons/icon-48x48.png"
